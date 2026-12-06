@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anilsah54-wq.github.io/shree-sai-pg-website/sitemap.xml
