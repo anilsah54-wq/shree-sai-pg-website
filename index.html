@@ -38,6 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,500..800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="photos/room-3-sharing.jpg">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light;
   --maroon:#6e1430;--maroon2:#8a1c3d;--maroon3:#4a0c20;
@@ -297,9 +298,25 @@ footer b{color:#fff;font:800 20px "Anek Latin",sans-serif;font-stretch:115%;marg
   .s1 figcaption{display:none}
   .logo img{height:46px}
 }
+/* scroll effects */
+.sprog{position:fixed;left:0;top:0;right:0;height:3px;z-index:40;background:var(--sun);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.js [data-reveal]{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*70ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+.tour.reel{overflow:clip;padding-top:0;padding-bottom:0;height:calc(100svh + var(--n,6)*55svh)}
+.tour.reel>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 24px}
+.tour.reel .strip{overflow:visible;scroll-snap-type:none;will-change:transform}
+.tour.reel .slot{flex-basis:min(80vw,500px,calc((100svh - 330px)*4/3));transform-origin:50% 100%}
+.tour.reel .slot .ph>img{transition:none;will-change:transform}
+.tour.reel .slot:hover .ph>img{transform:none}
+.tour.reel .count{display:flex;align-items:center;gap:14px}
+.rbar{display:inline-block;position:relative;width:min(40vw,180px);height:2px;border-radius:2px;background:rgba(255,255,255,.2)}
+.rbar>i{position:absolute;inset:0;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+@media(max-width:760px){.tour.reel>.wrap{padding:74px 0 96px}.tour.reel .slot{flex-basis:min(80vw,calc((100svh - 360px)*4/3))}}
+@media (prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1;transform:none;transition:none}.sprog{display:none}}
 </style>
 </head>
 <body>
+<div class="sprog" id="sprog" aria-hidden="true"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><img src="photos/logo.png" alt="Shree Sai PG Services, Swagat hai aapka" width="1069" height="346"></a>
   <div class="links"><a href="#rooms">Rent</a><a href="#tour">Photos</a><a href="#facilities">Facilities</a><a href="#location">Location</a><a href="#stay">How to join</a><a href="#rules">Rules</a></div>
@@ -508,7 +525,7 @@ const media=p=>`<img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy">`;
 strip.innerHTML=PHOTOS.map((p,i)=>`<button class="slot" type="button" data-i="${i}" aria-label="Open ${esc(p.title)}"><div class="ph">${media(p)}</div><div class="cap">${esc(p.title)}<span>${esc(p.note)}</span></div></button>`).join('');
 const slots=[...strip.children];let cur=0;
 const showCount=()=>{const L=strip.scrollLeft,pad=parseFloat(getComputedStyle(strip).paddingLeft);let best=0,d=1e9;slots.forEach((el,i)=>{const dd=Math.abs(el.offsetLeft-strip.offsetLeft-L-pad);if(dd<d){d=dd;best=i}});cur=best;$('count').textContent=`${best+1} of ${slots.length}: ${PHOTOS[best].title}`};
-const go=i=>{cur=(i+slots.length)%slots.length;slots[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})};
+const go=i=>{cur=(i+slots.length)%slots.length;if(reelOn){reelGo(cur);return}slots[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 let tm;strip.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(showCount,80)});
@@ -545,6 +562,72 @@ $('cpa').addEventListener('click',async()=>{try{await navigator.clipboard.writeT
 
 /* FAQ plus icons */
 document.querySelectorAll('summary').forEach(s=>s.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'));
+/* scroll effects: hero parallax, sideways photo reel, reveals, progress bar */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),range=(v,a,b)=>clamp((v-a)/(b-a));
+const tour=$('tour'),hero=$('top'),sprog=$('sprog');
+const shots=[...hero.querySelectorAll('.shot')],stamp=hero.querySelector('.stamp');
+const SPEED=[0.10,0.26,0.18],SS=t=>t*t*(3-2*t); /* far to near: big room photo slow, small photos faster */
+let reelOn=false,rk=-1,lastY=-1,lastW=0;
+const cnt=$('count');
+function reelSetup(){
+  const want=!RM.matches&&innerHeight>=520;
+  if(want===reelOn&&innerWidth===lastW)return;
+  lastW=innerWidth;reelOn=want;rk=-1;lastY=-1;
+  tour.classList.toggle('reel',reelOn);tour.style.setProperty('--n',slots.length);
+  if(!reelOn){strip.style.transform='';slots.forEach(s=>{s.style.opacity='';s.style.transform='';s.querySelector('img').style.transform=''});cnt.innerHTML='';showCount()}
+  else{cnt.innerHTML='<span id="cnow"></span><span class="rbar"><i></i></span>'}
+}
+const travel=()=>{const a=slots[0],b=slots[slots.length-1];const pad=parseFloat(getComputedStyle(strip).paddingLeft);return Math.max(0,b.offsetLeft+b.offsetWidth-a.offsetLeft-(strip.clientWidth-2*pad))};
+function reelGo(i){
+  const p=0.05+0.9*(i/(slots.length-1)),top=tour.getBoundingClientRect().top+scrollY,h=tour.offsetHeight-innerHeight;
+  scrollTo({top:top+p*h,behavior:'smooth'})}
+function frame(){
+  const y=scrollY,vh=innerHeight;
+  if(y!==lastY){lastY=y;
+    const H=document.documentElement.scrollHeight-vh;sprog.style.transform=`scaleX(${H>0?y/H:0})`;
+    /* hero parallax while the hero is on screen */
+    if(!RM.matches&&y<hero.offsetHeight+hero.offsetTop){
+      const sf=innerWidth<880?0.35:1;shots.forEach((el,i)=>{el.style.translate=`0 ${-y*SPEED[i]*sf}px`;const im=el.querySelector('img');im.style.transform=`translate3d(0,${y*0.06}px,0) scale(1.1)`});
+      if(stamp)stamp.style.rotate=`${y*0.05}deg`;
+    }
+    if(reelOn){
+      const r=tour.getBoundingClientRect();
+      if(r.bottom>0&&r.top<vh){
+        const p=clamp(-r.top/Math.max(1,r.height-vh)),k=range(p,0.05,0.95);
+        if(Math.abs(k-rk)>0.0002){rk=k;
+          const T=travel(),vw=innerWidth,pad=parseFloat(getComputedStyle(strip).paddingLeft);
+          const n=slots.length,u=k*(n-1),i0=Math.min(n-2,Math.floor(u)),o=j=>slots[j].offsetLeft-slots[0].offsetLeft;
+          /* each photo settles at the focus line before the next slides in */
+          const x=o(i0)+(o(i0+1)-o(i0))*SS(range(u-i0,0.22,0.78));
+          strip.style.transform=`translate3d(${-x}px,0,0)`;
+          const w=slots[0].offsetWidth,focus=pad+w/2;let best=0,bd=1e9;
+          const rects=slots.map(s=>s.getBoundingClientRect());
+          rects.forEach((q,i)=>{const off=(q.left+q.width/2-focus)/vw,a=clamp(Math.abs(off)*1.5);
+            slots[i].style.opacity=String(1-a*0.5);slots[i].style.transform=`scale(${1-a*0.08})`;
+            slots[i].querySelector('img').style.transform=`translate3d(${off*-50}px,0,0) scale(1.15)`;
+            if(Math.abs(off)<bd){bd=Math.abs(off);best=i}});
+          cur=best;$('cnow').textContent=`${best+1} of ${slots.length}: ${PHOTOS[best].title}`;
+          tour.querySelector('.rbar>i').style.transform=`scaleX(${k})`;
+        }
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+reelSetup();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{reelSetup();lastY=-1;rk=-1},150)});
+RM.addEventListener&&RM.addEventListener('change',()=>{lastW=0;reelSetup();if(RM.matches){shots.forEach(el=>{el.style.translate='';el.querySelector('img').style.transform=''});if(stamp)stamp.style.rotate=''}});
+requestAnimationFrame(frame);
+
+/* reveals: sections fade up once as they come into view */
+const groups=[['.band:not(.tour) h2, .band:not(.tour) .sub',0],['.rate',1],['.f',1],['.near li',1],['.steps li',1],['.faq h3, .faq details',1],['.rules',0],['.final .wrap>*',1],['.trust li',1],['.tour h2, .tour .sub',0]];
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  groups.forEach(([sel,stag])=>document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;
+    const sib=stag?[...el.parentElement.children].filter(c=>c.matches(sel)).indexOf(el):0;
+    el.dataset.reveal='';el.style.setProperty('--i',Math.min(sib,6));io.observe(el)}));
+}
 }
 </script>
 </body>
