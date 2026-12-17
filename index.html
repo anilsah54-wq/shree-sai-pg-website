@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boys PG in Wakad, Pune from ₹5,500 | Shree Sai PG Services</title>
-<meta name="claude:search" content="Website for a boys-only paying guest (PG) house in Wakad, Pune, with 2, 3 and 4 sharing beds. Visitors pick a sharing type and move-in time and send a ready-made booking message on WhatsApp, see a rent board, a photo tour, facilities, location and house rules. Deep maroon, peach and green design taken from the PG's own rooms and building, with real photos.">
+<meta name="claude:search" content="Website for a boys-only paying guest (PG) house in Wakad, Pune, with 2, 3 and 4 sharing beds. Visitors pick a sharing type and move-in time and send a ready-made booking message on WhatsApp, see rent cards, a photo tour, facilities, location, how to join and house rules. Bold blocks design in sun yellow and maroon with thick borders, real photos and motion.dev animations.">
 <meta name="description" content="Boys PG in Wakad, Pune: 2, 3 and 4 sharing beds from ₹5,500 a month, electricity included. CCTV, 24×7 watchman, lift. 2 minutes from Phoenix Mall of the Millennium. Call or WhatsApp 73788 85490 to book.">
 <meta property="og:title" content="Shree Sai PG Services, boys PG in Wakad, Pune">
 <meta property="og:description" content="2, 3 and 4 sharing beds from ₹5,500 a month, electricity included. Near The Farm Cafe, Wakad. WhatsApp 73788 85490.">
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,500..800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="photos/room-3-sharing.jpg">
+<link rel="preload" as="image" href="photos/room-3-sharing.jpg" imagesrcset="photos/room-3-sharing-800.jpg 800w, photos/room-3-sharing.jpg 1400w" imagesizes="(max-width:880px) 92vw, 50vw">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light;
@@ -164,7 +164,7 @@ nav .btn{min-height:46px;padding:8px 18px;font-size:16px}
 .cost strong{font-size:15px;color:var(--ink)}
 .book .b-wa{width:100%;font-size:18px;min-height:56px}
 .alt{margin:12px 0 0;text-align:center;font-size:15px;color:var(--soft)}
-.alt a{font-weight:700;color:var(--maroon)}
+.alt a{font-weight:700;color:var(--maroon);display:inline-block;padding:10px 4px}
 
 /* trust */
 .trust{background:var(--tile);color:#fff;padding:20px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -377,6 +377,63 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 .final{background:var(--maroon)}.final::before{display:none}
 .steps i{border:2.5px solid var(--k);box-shadow:3px 3px 0 var(--k)}
 .final .b-ghost{background:#fff;color:var(--k)}.final .b-ghost:hover{background:#ffe2c6}
+/* 17 Dec 2026: audit fixes and new motion */
+.menubtn,.navcall{display:none}
+.menubtn{align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:2.5px solid var(--k);background:#fff;color:var(--k);font:700 16px/1 Mukta,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--k)}
+.menubtn svg{width:20px;height:20px}
+.navcall{width:44px;height:44px;border-radius:12px;border:2.5px solid var(--k);background:var(--k);color:#fff;place-items:center;box-shadow:3px 3px 0 var(--maroon)}
+.navcall svg{width:20px;height:20px}
+.sheet{position:fixed;inset:0;z-index:45;display:none;background:rgba(28,13,18,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet.open{display:block}
+.sheet .panel{position:absolute;left:10px;right:10px;top:10px;background:var(--sun);border:3px solid var(--k);border-radius:20px;box-shadow:6px 6px 0 var(--k);padding:16px;max-height:calc(100svh - 20px);overflow:auto}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sheet .top b{font:800 22px/1 "Anek Latin",sans-serif;font-stretch:115%}
+.sheet .close{width:46px;height:46px;border-radius:12px;border:2.5px solid var(--k);background:#fff;display:grid;place-items:center;cursor:pointer}
+.sheet .close svg{width:22px;height:22px}
+.sheet nav,.sheet .mlinks{position:static;padding:0;display:grid;gap:8px;pointer-events:auto}
+.sheet .mlinks a{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:10px 18px;border-radius:14px;background:#fff;border:2.5px solid var(--k);font:800 22px/1 "Anek Latin",sans-serif;font-stretch:110%;text-decoration:none;color:var(--k)}
+.sheet .mlinks a svg{width:22px;height:22px}
+.sheet .row{margin-top:14px}.sheet .row .btn{flex:1 1 140px}
+@media(max-width:1080px){.menubtn{display:inline-flex}}
+@media(max-width:760px){.navcall{display:grid}nav .wrap{width:auto;gap:8px}}
+/* rotating word in the announcement pill */
+.rot{display:inline-block;position:relative;min-width:12.2em;text-align:left}
+.rot span{display:inline-block}
+/* honest building photo shape in the hero */
+.s2{height:auto;aspect-ratio:1066/480}
+.s2 img{object-position:50% 50%}
+/* photos that don't fill a 4:3 frame: blurred backdrop + full photo */
+.slot .ph.fit .bg,.lb .pic .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.7);transform:none!important}
+.slot .ph.fit>img.fg,.lb .pic>img.fg{object-fit:contain;z-index:1}
+/* 4 sharing layout sketch */
+.plan{width:100%;height:100%;display:block;background:#fff4e4}
+.rate figure.sk{background:#fff4e4}
+/* steps: line that fills as you scroll */
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:22px;top:46px;bottom:46px;width:3px;background:var(--line);border-radius:3px}
+.steps .fill{position:absolute;left:22px;top:46px;bottom:46px;width:3px;background:var(--maroon);border-radius:3px;transform-origin:top;transform:scaleY(0)}
+.steps li{position:relative;z-index:1}
+/* marker highlight under key words */
+.mk{background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size 1s cubic-bezier(.16,1,.3,1) .2s;padding:0 .06em}
+.mk.on,.no-js .mk{background-size:100% 100%}
+.tour .mk{background-image:linear-gradient(transparent 62%,var(--maroon) 62% 92%,transparent 92%)}
+.final .mk{background-image:linear-gradient(transparent 62%,#a32350 62% 92%,transparent 92%)}
+/* phone swipe dots */
+.dots{display:none;gap:8px;justify-content:center;margin:6px 0 0}
+.dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .3s var(--ease),background-color .3s var(--ease)}
+.dots i.on{width:26px;background:var(--sun)}
+.tour:not(.reel) .dots{display:flex}
+.map .pinwrap{transform-box:fill-box;transform-origin:50% 100%}
+@media(max-width:600px){
+  h1{font-size:clamp(34px,10vw,40px)}
+  .hero{padding-top:calc(16px + 70px)}
+  .lead{font-size:17px;margin-top:12px}
+  .facts{margin-top:16px}
+  .collage{height:clamp(300px,84vw,420px);margin-top:4px}
+  .announce{margin-bottom:12px}
+  .rot{min-width:10.4em}
+}
+@media (prefers-reduced-motion:reduce){.mk{transition:none;background-size:100% 100%}.steps .fill{transform:none}}
 </style>
 </head>
 <body>
@@ -384,12 +441,14 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 <nav><div class="wrap">
   <a class="logo" href="#top"><img src="photos/logo.png" alt="Shree Sai PG Services, Swagat hai aapka" width="1069" height="346"></a>
   <div class="links"><a href="#rooms">Rent</a><a href="#tour">Photos</a><a href="#facilities">Facilities</a><a href="#location">Location</a><a href="#stay">How to join</a><a href="#rules">Rules</a></div>
+  <a class="navcall" href="tel:+917378885490" aria-label="Call 73788 85490"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+  <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
   <a class="btn b-ink" href="tel:+917378885490"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="num">73788 85490</span></a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="htext">
-    <a class="announce" href="#rooms"><span class="tag">Boys only</span>Beds open now in Wakad<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="announce" href="#rooms"><span class="tag">Boys only</span><span class="rot" id="rot"><span>Monthly stays in Wakad</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <h1>Boys PG in Wakad, Pune from <em class="num">₹5,500</em> a month</h1>
     <p class="lead">Clean 2, 3 and 4 sharing beds for male students and working men. Electricity included, CCTV and a 24×7 watchman. Just 2 minutes from Phoenix Mall of the Millennium.</p>
     <ul class="facts">
@@ -399,10 +458,10 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
     </ul>
   </div>
   <div class="collage">
-    <figure class="shot s1"><img src="photos/room-3-sharing.jpg" alt="3 sharing room at Shree Sai PG with three made beds and a tiled floor" fetchpriority="high" width="1400" height="1050"><figcaption>3 sharing room</figcaption></figure>
-    <span class="live"><i></i>Beds available now</span>
-    <figure class="shot s2"><img src="photos/front.jpg" alt="Sai Park building, home of Shree Sai PG Services in Wakad" width="533" height="240"><figcaption>Sai Park</figcaption></figure>
-    <figure class="shot s3"><img src="photos/room-2-sharing-b.jpg" alt="2 sharing room with two beds and a window" width="1400" height="788"><figcaption>2 sharing</figcaption></figure>
+    <figure class="shot s1"><img src="photos/room-3-sharing.jpg" srcset="photos/room-3-sharing-800.jpg 800w, photos/room-3-sharing.jpg 1400w" sizes="(max-width:880px) 92vw, 50vw" alt="3 sharing room at Shree Sai PG with three made beds and a tiled floor" fetchpriority="high" width="1400" height="1050"><figcaption>3 sharing room</figcaption></figure>
+    <span class="live"><i></i>Real photo, not a stock picture</span>
+    <figure class="shot s2"><img src="photos/front-hd.jpg" alt="Sai Park building, home of Shree Sai PG Services in Wakad" width="1066" height="480"><figcaption>Sai Park</figcaption></figure>
+    <figure class="shot s3"><img src="photos/room-2-sharing-b-800.jpg" alt="2 sharing room with two beds and a window" width="800" height="450"><figcaption>2 sharing</figcaption></figure>
     <div class="stamp" aria-hidden="true"><div>Boys<br>only<span>PG</span></div></div>
   </div>
   <form class="book beam" id="book" aria-labelledby="bookh">
@@ -419,10 +478,11 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 </div>
 </header>
 
+<main id="main">
 <section class="trust" aria-label="Why it is safe"><ul id="trust"></ul></section>
 
 <section class="band" id="rooms"><div class="wrap">
-  <h2>Rent and room types</h2>
+  <h2>Rent and <span class="mk">room types</span></h2>
   <p class="sub">Monthly stays only. Rent is per bed, per month, with <b>electricity included</b> and no extra charges. Every bed has its own cupboard space. Food is not provided. Deposit ₹3,000 (₹2,000 comes back when you leave).</p>
   <div class="rates" id="roomgrid"></div>
 </div></section>
@@ -430,39 +490,40 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 <section class="band tour" id="tour"><div class="wrap">
   <div class="tourhead">
     <div>
-      <h2>Take a look around</h2>
+      <h2>Take a <span class="mk">look around</span></h2>
       <p class="sub" style="margin:0">Real photos of the building, rooms and common areas. Tap any picture to see it big.</p>
     </div>
     <div class="arrows"><button class="arrow" id="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arrow" id="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
   <div class="strip" id="strip" tabindex="0" aria-label="Photo tour"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
   <p class="count" id="count"></p>
 </div></section>
 
 <section class="band" id="facilities"><div class="wrap">
-  <h2>What you get</h2>
+  <h2>What you <span class="mk">get</span></h2>
   <div class="facgrid" id="facs"></div>
 </div></section>
 
 <section class="band loc" id="location"><div class="wrap split">
   <div>
-    <h2>Right in Wakad</h2>
-    <p class="sub">A short walk from the mall and cafes, and Wakad sits next to Hinjewadi IT Park.</p>
+    <h2>Right in <span class="mk">Wakad</span></h2>
+    <p class="sub">A short walk from the mall and cafes, and a short ride to Hinjewadi IT Park.</p>
     <ul class="near">
       <li><div><b>Phoenix Mall of the Millennium</b><span>Shopping, food court, movies</span></div><em>2 minutes</em></li>
       <li><div><b>The Farm Cafe</b><span>Our landmark: the PG is right near it</span></div><em>Landmark</em></li>
-      <li><div><b>Hinjewadi IT Park</b><span>Wakad is the neighbouring area</span></div><em>Next door</em></li>
+      <li><div><b>Hinjewadi IT Park</b><span>Wakad borders Hinjewadi, an easy bike ride</span></div><em>Short ride</em></li>
     </ul>
     <p class="addr"><b>Sai Park</b>, Sr. No. 129, Swami Vivekanand Nagar, Wakad, Pune, Pimpri-Chinchwad, Maharashtra 411057<br><b>Landmark:</b> near The Farm Cafe</p>
     <div class="row"><a class="btn b-ink" href="https://www.google.com/maps/search/?api=1&query=18.6075654%2C73.7580432">Get directions</a><button class="btn b-ghost dark" type="button" id="cpa">Copy address</button></div>
   </div>
-  <a class="map" href="https://www.google.com/maps/search/?api=1&query=18.6075654%2C73.7580432" aria-label="Open the location in Google Maps"><svg id="map" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="mapcta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open in Google Maps</span></a>
+  <a class="map" href="https://www.google.com/maps/search/?api=1&query=18.6075654%2C73.7580432" aria-label="Open in Google Maps: Shree Sai PG location"><svg id="map" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="mapcta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open in Google Maps</span></a>
 </div></section>
 
 <section class="band stay" id="stay"><div class="wrap split">
   <div>
-    <h2>Moving in is simple</h2>
-    <ol class="steps">
+    <h2>Moving in is <span class="mk">simple</span></h2>
+    <ol class="steps" id="steps"><span class="fill" aria-hidden="true"></span>
       <li><i>1</i><div><b>WhatsApp or call</b><br><span>Tell us your room type and move-in date.</span></div></li>
       <li><i>2</i><div><b>Visit and pick your bed</b><br><span>See the room, the bathroom and the area before you decide.</span></div></li>
       <li><i>3</i><div><b>Give your KYC documents and pay</b><br><span>PAN card, Aadhaar card and company ID card are compulsory. Then pay the first month’s rent and the ₹3,000 deposit.</span></div></li>
@@ -505,7 +566,7 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 
 <section class="band final" id="contact"><div class="wrap">
   <div>
-    <h2>Your bed in Wakad is one message away</h2>
+    <h2>Your bed in Wakad is <span class="mk">one message</span> away</h2>
     <p style="margin:0">Call or WhatsApp the owner directly.</p>
     <a class="big" href="tel:+917378885490">73788 85490</a>
   </div>
@@ -515,6 +576,7 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
   </div>
 </div>
 </section>
+</main>
 
 <footer><div class="wrap">
   <b>Shree Sai PG Services</b>
@@ -524,7 +586,13 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 </div></footer>
 
 <a class="btn b-wa fab shine" id="fab" href="https://wa.me/917378885490">WhatsApp to book</a>
-<div class="dock"><a class="btn b-ink" href="tel:+917378885490">Call</a><a class="btn b-wa shine" id="dockWa" href="https://wa.me/917378885490">Book on WhatsApp</a></div>
+<div class="dock" role="complementary" aria-label="Quick contact"><a class="btn b-ink" href="tel:+917378885490">Call</a><a class="btn b-wa shine" id="dockWa" href="https://wa.me/917378885490">Book on WhatsApp</a></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="panel">
+  <div class="top"><b>Shree Sai PG</b><button class="close" id="sheetx" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  <div class="mlinks" id="mlinks"></div>
+  <div class="row"><a class="btn b-ink" href="tel:+917378885490">Call</a><a class="btn b-wa" id="sheetWa" href="https://wa.me/917378885490">WhatsApp</a></div>
+</div></div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="arrow x" id="lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -537,16 +605,16 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 {
 /* PHOTOS: add the image as photos/<name>.jpg and list it here */
 const PHOTOS=[
-  {src:'photos/room-3-sharing.jpg',title:'3 sharing room',note:'Three beds, tiled floor, big room'},
-  {src:'photos/room-2-sharing-b.jpg',title:'2 sharing room',note:'Two beds, tiled floor, window'},
-  {src:'photos/bathroom.jpg',title:'Bathroom',note:'Western toilet and washbasin'},
-  {src:'photos/front.jpg',title:'Building front',note:'Sai Park, Swami Vivekanand Nagar, Wakad'},
-  {src:'photos/water-area.jpg',title:'Drinking water area',note:'Water purifier on the ground floor, next to the lift'},
-  {src:'photos/parking.jpg',title:'Parking area',note:'Tiled ground floor parking, two-wheelers only'}];
+  {src:'photos/room-3-sharing.jpg',sm:'photos/room-3-sharing-800.jpg',title:'3 sharing room',note:'Three beds, tiled floor, big room'},
+  {src:'photos/room-2-sharing-b.jpg',sm:'photos/room-2-sharing-b-800.jpg',title:'2 sharing room',note:'Two beds, tiled floor, window'},
+  {src:'photos/bathroom.jpg',sm:'photos/bathroom-800.jpg',title:'Bathroom',note:'Western toilet and washbasin'},
+  {src:'photos/front-hd.jpg',fit:1,title:'Building front',note:'Sai Park, Swami Vivekanand Nagar, Wakad'},
+  {src:'photos/water-purifier.jpg',title:'Drinking water',note:'Water purifier on the ground floor'},
+  {src:'photos/parking.jpg',sm:'photos/parking-800.jpg',title:'Parking area',note:'Tiled ground floor parking, two-wheelers only'}];
 const ROOMS=[
-  {key:'2',beds:2,photo:'photos/room-2-sharing-b.jpg',badge:'2 sharing',rent:6000,title:'Double sharing',pts:['Two beds in the room','Separate bathroom for the 2 of you','Cupboard for each person']},
-  {key:'3',beds:3,photo:'photos/room-3-sharing.jpg',badge:'3 sharing',rent:5500,low:1,title:'Triple sharing',pts:['Three beds in the room','Separate bathroom for the 3 of you','Cupboard for each person']},
-  {key:'4',beds:4,photo:'photos/room-2-sharing-b.jpg',phnote:'Photo shows a similar 2-bed room',badge:'4 sharing',rent:5500,low:1,title:'Four sharing',pts:['2 rooms with 2 beds each','One bathroom shared by the 4 people','Cupboard for each person']}];
+  {key:'2',beds:2,photo:'photos/room-2-sharing-b-800.jpg',flag:'Most privacy',badge:'2 sharing',rent:6000,title:'Double sharing',pts:['Two beds in the room','Separate bathroom for the 2 of you','Cupboard for each person']},
+  {key:'3',beds:3,photo:'photos/room-3-sharing-800.jpg',flag:'Best value',badge:'3 sharing',rent:5500,title:'Triple sharing',pts:['Three beds in the room','Separate bathroom for the 3 of you','Cupboard for each person']},
+  {key:'4',beds:4,plan:1,phnote:'Layout: 2 rooms with 2 beds each, 1 shared bathroom',badge:'4 sharing',rent:5500,title:'Four sharing',pts:['2 rooms with 2 beds each','One bathroom shared by the 4 people','Cupboard for each person']}];
 const WHEN=['Today','This week','Next week','This month'];
 const DEPOSIT=3000,WA='https://wa.me/917378885490?text=';
 
@@ -568,7 +636,7 @@ const upd=()=>{const href=WA+encodeURIComponent(waMsg(selR,selW));
   else $('costTotal').textContent=inr(tot);
   costNow=tot;
   $('costSplit').textContent=`${inr(selR.rent)} first month + ${inr(DEPOSIT)} deposit`;
-  ['bookWa','fab','dockWa','finalWa'].forEach(i=>$(i).href=href);
+  ['bookWa','fab','dockWa','finalWa','sheetWa'].forEach(i=>$(i).href=href);
   document.querySelectorAll('.rate').forEach(el=>{const on=el.dataset.k===selR.key;el.classList.toggle('pick',on);el.classList.toggle('beam',on)});
   try{localStorage.setItem('sspg-book',JSON.stringify({r:selR.key,w:selW}))}catch(e){}};
 $('book').addEventListener('change',e=>{if(e.target.name==='room')selR=ROOMS.find(r=>r.key===e.target.value);if(e.target.name==='when')selW=e.target.value;upd()});
@@ -586,16 +654,19 @@ const tli=h=>T.map(t=>`<li${h}>${ic(t[2])}<div>${t[0]}<small>${t[1]}</small></di
 $('trust').innerHTML=tli('')+tli(' aria-hidden="true"');
 
 /* rent board */
+const BED=(x,y)=>`<g class="bed"><rect x="${x}" y="${y}" width="34" height="64" rx="5" fill="#8a1c3d" stroke="#1c0d12" stroke-width="2.5"/><rect x="${x+5}" y="${y+5}" width="24" height="12" rx="3" fill="#fff"/></g>`;
+const PLAN=`<svg class="plan" viewBox="0 0 400 250" role="img" aria-label="4 sharing layout: two rooms with two beds each and one shared bathroom"><rect x="14" y="14" width="372" height="222" rx="12" fill="#fff" stroke="#1c0d12" stroke-width="3"/><path d="M160 14v150M240 14v150M14 164h372" stroke="#1c0d12" stroke-width="3"/><rect class="bath" x="160" y="14" width="80" height="150" fill="#cdeee2"/><path d="M160 14v150M240 14v150" stroke="#1c0d12" stroke-width="3"/>${BED(36,40)}${BED(104,40)}${BED(262,40)}${BED(330,40)}<circle cx="200" cy="70" r="16" fill="#fff" stroke="#1c0d12" stroke-width="2.5"/><text x="200" y="125" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="15" fill="#17594c">Bath</text><text x="87" y="140" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="15" fill="#1c0d12">Room 1</text><text x="313" y="140" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="15" fill="#1c0d12">Room 2</text><text x="200" y="200" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="15" fill="#6b4f57">Common passage</text></svg>`;
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$('roomgrid').innerHTML=ROOMS.map(r=>`<article class="rate spot" data-k="${r.key}"><figure><img src="${esc(r.photo)}" alt="Photo of a ${esc(r.badge)} room" loading="lazy">${r.phnote?`<figcaption>${esc(r.phnote)}</figcaption>`:''}</figure><div class="body"><h3>${esc(r.badge)}${r.low?'<span class="flag">Lowest rent</span>':''}</h3><div class="price"><b class="tick" data-v="${r.rent}">${inr(r.rent)}</b><span>per bed<br>a month</span></div><p class="mi">Move in for <b class="num">${inr(r.rent+DEPOSIT)}</b> (first month + deposit)</p><ul>${r.pts.map(p=>`<li>${TICK}${esc(p)}</li>`).join('')}<li>${TICK}Electricity included</li></ul><a class="btn b-wa" href="${WA+encodeURIComponent(waMsg(r,'As soon as possible'))}">${WAICON}Book a ${esc(r.badge)} bed</a></div></article>`).join('');
+$('roomgrid').innerHTML=ROOMS.map(r=>`<article class="rate spot" data-k="${r.key}"><figure${r.plan?' class="sk"':''}>${r.plan?PLAN:`<img src="${esc(r.photo)}" alt="Real photo of a ${esc(r.badge)} room" loading="lazy" width="800" height="${r.beds===3?600:450}">`}${r.phnote?`<figcaption>${esc(r.phnote)}</figcaption>`:''}</figure><div class="body"><h3>${esc(r.badge)}${r.flag?`<span class="flag">${esc(r.flag)}</span>`:''}</h3><div class="price"><b class="tick" data-v="${r.rent}">${inr(r.rent)}</b><span>per bed<br>a month</span></div><p class="mi">Move in for <b class="num">${inr(r.rent+DEPOSIT)}</b> (first month + deposit)</p><ul>${r.pts.map(p=>`<li>${TICK}${esc(p)}</li>`).join('')}<li>${TICK}Electricity included</li></ul><a class="btn b-wa" href="${WA+encodeURIComponent(waMsg(r,'As soon as possible'))}">${WAICON}Book a ${esc(r.badge)} bed</a></div></article>`).join('');
 upd();
 
 /* photo tour */
 const strip=$('strip');
-const media=p=>`<img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy">`;
-strip.innerHTML=PHOTOS.map((p,i)=>`<button class="slot" type="button" data-i="${i}" aria-label="Open ${esc(p.title)}"><div class="ph">${media(p)}</div><div class="cap">${esc(p.title)}<span>${esc(p.note)}</span></div></button>`).join('');
+const media=(p,big)=>{const src=(!big&&p.sm)?p.sm:p.src;return p.fit?`<img class="bg" src="${esc(p.src)}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy">`:`<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">`};
+strip.innerHTML=PHOTOS.map((p,i)=>`<button class="slot" type="button" data-i="${i}"><div class="ph${p.fit?' fit':''}">${media(p)}</div><div class="cap">${esc(p.title)}<span>${esc(p.note)}</span></div></button>`).join('');
 const slots=[...strip.children];let cur=0;
-const showCount=()=>{const L=strip.scrollLeft,pad=parseFloat(getComputedStyle(strip).paddingLeft);let best=0,d=1e9;slots.forEach((el,i)=>{const dd=Math.abs(el.offsetLeft-strip.offsetLeft-L-pad);if(dd<d){d=dd;best=i}});cur=best;$('count').textContent=`${best+1} of ${slots.length}: ${PHOTOS[best].title}`};
+const dots=$('dots');dots.innerHTML=PHOTOS.map(()=>'<i></i>').join('');
+const showCount=()=>{const L=strip.scrollLeft,pad=parseFloat(getComputedStyle(strip).paddingLeft);let best=0,d=1e9;slots.forEach((el,i)=>{const dd=Math.abs(el.offsetLeft-strip.offsetLeft-L-pad);if(dd<d){d=dd;best=i}});cur=best;$('count').textContent=`${best+1} of ${slots.length}: ${PHOTOS[best].title}`;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===best))};
 const go=i=>{cur=(i+slots.length)%slots.length;if(reelOn){reelGo(cur);return}slots[cur].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'})};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
@@ -604,7 +675,7 @@ showCount();
 
 /* lightbox */
 const lb=$('lb');let li=0,lastFocus=null;
-const paint=()=>{const p=PHOTOS[li];$('lbpic').innerHTML=media(p);$('lbcap').textContent=`${p.title}: ${p.note}`};
+const paint=()=>{const p=PHOTOS[li];$('lbpic').innerHTML=media(p,1);$('lbcap').textContent=`${p.title}: ${p.note}`};
 const openLb=i=>{li=i;lastFocus=document.activeElement;paint();lb.classList.add('open');$('lbx').focus()};
 const closeLb=()=>{lb.classList.remove('open');lastFocus&&lastFocus.focus()};
 strip.addEventListener('click',e=>{const b=e.target.closest('.slot');if(b)openLb(+b.dataset.i)});
@@ -628,7 +699,7 @@ $('facs').innerHTML=F.map((f,i)=>`<div class="f spot${FW.includes(i)?' wide':''}
 let s=42;const rnd=()=>(s=s*16807%2147483647)/2147483647;
 let m='<rect width="400" height="260" fill="#f3e6dc"/><path d="M0 160 C120 150 220 185 400 140" stroke="#fff" stroke-width="22" fill="none"/><path d="M160 0 C170 80 150 170 180 260" stroke="#fff" stroke-width="14" fill="none"/>';
 for(let i=0;i<12;i++){const x=rnd()*360,y=rnd()*230;m+=`<rect x="${x}" y="${y}" width="${20+rnd()*30}" height="${14+rnd()*20}" rx="4" fill="#e6d1c2"/>`}
-m+='<text x="40" y="40" font-family="Mukta,sans-serif" font-weight="700" font-size="14" fill="#8c6b74">Swami Vivekanand Nagar</text><text x="320" y="240" font-family="Mukta,sans-serif" font-weight="700" font-size="14" fill="#8c6b74">Wakad</text><rect x="300" y="36" width="46" height="26" rx="4" fill="#17594c"/><path d="M296 38l27-14 27 14z" fill="#0f4238"/><text x="323" y="80" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="13" fill="#261318">The Farm Cafe</text><circle cx="211" cy="140" r="22" fill="#6e1430" opacity=".14"/><path d="M200 130c0-14 22-14 22 0 0 10-11 22-11 22s-11-12-11-22z" fill="#6e1430"/><circle cx="211" cy="130" r="4" fill="#ffc861"/><rect x="228" y="110" width="152" height="28" rx="14" fill="#fff"/><text x="304" y="129" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="14" fill="#261318">Shree Sai PG Services</text>';
+m+='<text x="40" y="40" font-family="Mukta,sans-serif" font-weight="700" font-size="14" fill="#8c6b74">Swami Vivekanand Nagar</text><text x="320" y="240" font-family="Mukta,sans-serif" font-weight="700" font-size="14" fill="#8c6b74">Wakad</text><rect x="300" y="36" width="46" height="26" rx="4" fill="#17594c"/><path d="M296 38l27-14 27 14z" fill="#0f4238"/><text x="323" y="80" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="13" fill="#261318">The Farm Cafe</text><circle cx="211" cy="150" r="22" fill="#6e1430" opacity=".14"><animate attributeName="r" values="10;30;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".3;0;.3" dur="2.4s" repeatCount="indefinite"/></circle><g class="pinwrap"><path d="M200 130c0-14 22-14 22 0 0 10-11 22-11 22s-11-12-11-22z" fill="#6e1430"/><circle cx="211" cy="130" r="4" fill="#ffc861"/></g><rect x="228" y="110" width="152" height="28" rx="14" fill="#fff"/><text x="304" y="129" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="700" font-size="14" fill="#261318">Shree Sai PG Services</text>';
 $('map').innerHTML=m;
 $('cpa').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('Sai Park, Sr. No. 129, Swami Vivekanand Nagar, Wakad, Pune, Pimpri-Chinchwad, Maharashtra 411057 (near The Farm Cafe)');$('cpa').textContent='Address copied'}catch(e){$('cpa').textContent='Copy blocked'}});
 
@@ -643,11 +714,11 @@ const SPEED=[0.10,0.26,0.18],SS=t=>t*t*(3-2*t); /* far to near: big room photo s
 let reelOn=false,rk=-1,lastY=-1,lastW=0;
 const cnt=$('count');
 function reelSetup(){
-  const want=!RM.matches&&innerHeight>=520;
+  const want=!RM.matches&&innerHeight>=520&&innerWidth>=880;
   if(want===reelOn&&innerWidth===lastW)return;
   lastW=innerWidth;reelOn=want;rk=-1;lastY=-1;
   tour.classList.toggle('reel',reelOn);tour.style.setProperty('--n',slots.length);
-  if(!reelOn){strip.style.transform='';slots.forEach(s=>{s.style.opacity='';s.style.transform='';s.querySelector('img').style.transform=''});cnt.innerHTML='';showCount()}
+  if(!reelOn){strip.style.transform='';slots.forEach(s=>{s.style.opacity='';s.style.transform='';s.querySelectorAll('img').forEach(m=>m.style.transform='')});cnt.innerHTML='';showCount()}
   else{cnt.innerHTML='<span id="cnow"></span><span class="rbar"><i></i></span>'}
 }
 const travel=()=>{const a=slots[0],b=slots[slots.length-1];const pad=parseFloat(getComputedStyle(strip).paddingLeft);return Math.max(0,b.offsetLeft+b.offsetWidth-a.offsetLeft-(strip.clientWidth-2*pad))};
@@ -677,7 +748,7 @@ function frame(){
           const rects=slots.map(s=>s.getBoundingClientRect());
           rects.forEach((q,i)=>{const off=(q.left+q.width/2-focus)/vw,a=clamp(Math.abs(off)*1.5);
             slots[i].style.opacity=String(1-a*0.5);slots[i].style.transform=`scale(${1-a*0.08})`;
-            slots[i].querySelector('img').style.transform=`translate3d(${off*-50}px,0,0) scale(1.15)`;
+            slots[i].querySelector('img:not(.bg)').style.transform=`translate3d(${off*-50}px,0,0) scale(1.15)`;
             if(Math.abs(off)<bd){bd=Math.abs(off);best=i}});
           cur=best;$('cnow').textContent=`${best+1} of ${slots.length}: ${PHOTOS[best].title}`;
           tour.querySelector('.rbar>i').style.transform=`scaleX(${k})`;
@@ -748,6 +819,44 @@ if(M&&!RM.matches){
 }
 /* spotlight: glow follows the pointer on cards */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+
+/* phone menu sheet */
+const sheet=$('sheet'),mb=$('menubtn');
+$('mlinks').innerHTML=[...document.querySelectorAll('nav .links a')].map(a=>`<a href="${a.getAttribute('href')}">${a.textContent}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
+const openSheet=()=>{sheet.classList.add('open');mb.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';$('sheetx').focus();
+  if(M&&!RM.matches){M.animate('.sheet .panel',{opacity:[0,1],y:[-24,0],scale:[.97,1]},{type:'spring',stiffness:420,damping:30});M.animate('.sheet .mlinks a, .sheet .row .btn',{opacity:[0,1],x:[-18,0]},{delay:M.stagger(.04,{startDelay:.06}),type:'spring',stiffness:500,damping:30})}};
+const closeSheet=()=>{sheet.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow='';mb.focus()};
+mb.addEventListener('click',openSheet);$('sheetx').addEventListener('click',closeSheet);
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet();if(e.target.closest('.mlinks a')){sheet.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))closeSheet()});
+
+/* marker highlights draw in under headings */
+const mks=document.querySelectorAll('.mk');
+if('IntersectionObserver' in window&&!RM.matches){const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');mo.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});mks.forEach(m=>mo.observe(m))}else mks.forEach(m=>m.classList.add('on'));
+
+if(M&&!RM.matches){
+  const {animate,inView,scroll}=M,ease=[.16,1,.3,1];
+  /* announcement pill: rotating lines */
+  const LINES=['Monthly stays in Wakad','2 min from Phoenix Mall','Electricity included','CCTV and 24×7 watchman'];let ri=0;const rot=$('rot');
+  setInterval(()=>{if(document.hidden)return;const old=rot.firstElementChild;ri=(ri+1)%LINES.length;
+    animate(old,{opacity:[1,0],y:[0,-12],filter:['blur(0px)','blur(4px)']},{duration:.3,ease}).then(()=>{old.textContent=LINES[ri];animate(old,{opacity:[0,1],y:[12,0],filter:['blur(4px)','blur(0px)']},{duration:.4,ease})})},2800);
+  /* steps: line fills as you scroll through them */
+  const st=$('steps');scroll(animate(st.querySelector('.fill'),{scaleY:[0,1]},{ease:'linear'}),{target:st,offset:['start 75%','end 55%']});
+  st.querySelectorAll('li i').forEach(n=>inView(n,()=>{animate(n,{scale:[.5,1.12,1],rotate:[-20,0]},{duration:.6,ease})},{margin:'0px 0px -30% 0px'}));
+  /* facility icons draw themselves */
+  document.querySelectorAll('.f svg path').forEach(pa=>{const L=pa.getTotalLength?pa.getTotalLength():200;pa.style.strokeDasharray=L;pa.style.strokeDashoffset=L;
+    inView(pa.closest('.f'),()=>{animate(pa,{strokeDashoffset:[L,0]},{duration:1.1,ease,delay:.15})},{amount:.5})});
+  /* 4 sharing sketch: beds slide in, bathroom fills */
+  const plan=document.querySelector('.plan');if(plan)inView(plan,()=>{animate(plan.querySelectorAll('.bed'),{opacity:[0,1],y:[-14,0]},{delay:M.stagger(.12,{startDelay:.2}),type:'spring',stiffness:300,damping:18});animate(plan.querySelector('.bath'),{opacity:[0,1]},{duration:.6,delay:.1})},{amount:.5});
+  /* map: pin drops in and bounces */
+  const pin=document.querySelector('#map .pinwrap');if(pin)inView('#map',()=>{animate(pin,{y:[-80,0],opacity:[0,1]},{type:'spring',stiffness:260,damping:12,delay:.2})},{amount:.4});
+  /* rent cards tilt toward the pointer (mouse only) */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.rate').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+  }
+  /* phone photo strip: nudge once so people know they can swipe */
+  inView(strip,()=>{if(reelOn)return;setTimeout(()=>{strip.scrollBy({left:70,behavior:'smooth'});setTimeout(()=>strip.scrollBy({left:-70,behavior:'smooth'}),550)},500)},{amount:.6});
+}
 /* nav gets a stronger shadow once you scroll */
 const navEl=document.querySelector('nav');addEventListener('scroll',()=>navEl.classList.toggle('scrolled',scrollY>20),{passive:true});
 }
