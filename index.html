@@ -434,6 +434,22 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
   .rot{min-width:10.4em}
 }
 @media (prefers-reduced-motion:reduce){.mk{transition:none;background-size:100% 100%}.steps .fill{transform:none}}
+/* 18 Dec 2026: ad landing first screen */
+.hero .facts{display:none}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:540px;margin:20px 0 0;padding:0;list-style:none}
+.prices li{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:#fff;color:var(--k);border:2.5px solid var(--k);border-radius:12px;box-shadow:3px 3px 0 var(--k)}
+.prices b{font:700 15px/1.1 Mukta,sans-serif}
+.prices .num{font:800 24px/1 "Anek Latin",sans-serif;font-stretch:110%;color:var(--maroon)}
+.incl{margin:12px 0 0;font-size:16px;color:#3a2128}.incl strong{color:var(--k)}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;max-width:540px;margin-top:18px}
+.hcta .btn{flex:1 1 200px;min-height:58px;font-size:19px;white-space:nowrap}.hcta .hnow{display:none}
+.avail{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-weight:600;font-size:15px;color:var(--k)}
+.avail i{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:#14a44d}
+.avail i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#14a44d;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@media(max-width:600px){.prices{gap:8px;margin-top:16px}.prices li{padding:8px 9px}.prices b{font-size:14px}.prices .num{font-size:21px}.incl{font-size:15px}.hcta{gap:10px;margin-top:14px}.hcta .hnum{display:none}.hcta .hnow{display:inline}.hcta .btn{flex-basis:140px;min-height:54px;font-size:17px;padding-inline:12px}.avail{font-size:14px;align-items:flex-start}.avail i{margin-top:6px}}
+@media (prefers-reduced-motion:reduce){.avail i::after{animation:none}}
+@media(max-width:880px){.dock{transition:transform .3s var(--ease)}.hcta-on .dock{transform:translateY(130%)}}
+@media(max-width:380px){.dock .btn{font-size:16px;padding-inline:10px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -448,9 +464,20 @@ nav .wrap,nav.scrolled .wrap{background:#fff;border:2.5px solid var(--k);box-sha
 
 <header class="hero" id="top"><div class="wrap">
   <div class="htext">
-    <a class="announce" href="#rooms"><span class="tag">Boys only</span><span class="rot" id="rot"><span>Monthly stays in Wakad</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="announce" href="#rooms"><span class="tag">Boys only</span><span class="rot" id="rot"><span>Beds available now</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <h1>Boys PG in Wakad, Pune from <em class="num">₹5,500</em> a month</h1>
-    <p class="lead">Clean 2, 3 and 4 sharing beds for male students and working men. Electricity included, CCTV and a 24×7 watchman. Just 2 minutes from Phoenix Mall of the Millennium.</p>
+    <p class="lead">Clean, ready beds for male students and working men, 2 minutes from Phoenix Mall of the Millennium. CCTV and a 24×7 watchman.</p>
+    <ul class="prices" aria-label="Rent per bed per month">
+      <li><b>2 sharing</b><span class="num">₹6,000</span></li>
+      <li><b>3 sharing</b><span class="num">₹5,500</span></li>
+      <li><b>4 sharing</b><span class="num">₹5,500</span></li>
+    </ul>
+    <p class="incl">Per bed, per month. <strong>Electricity included.</strong> Deposit only ₹3,000.</p>
+    <div class="hcta">
+      <a class="btn b-ink" href="tel:+917378885490"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Call<span class="num hnum"> 73788 85490</span><span class="hnow"> now</span></span></a>
+      <a class="btn b-wa shine" id="heroWa" href="https://wa.me/917378885490"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>WhatsApp<span class="hnum"> now</span></span></a>
+    </div>
+    <p class="avail"><i></i>Beds available now. Free room visit, talk to the owner directly.</p>
     <ul class="facts">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 14h5l-1 7 7-11h-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Electricity included</li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>24×7 watchman</li>
@@ -636,7 +663,7 @@ const upd=()=>{const href=WA+encodeURIComponent(waMsg(selR,selW));
   else $('costTotal').textContent=inr(tot);
   costNow=tot;
   $('costSplit').textContent=`${inr(selR.rent)} first month + ${inr(DEPOSIT)} deposit`;
-  ['bookWa','fab','dockWa','finalWa','sheetWa'].forEach(i=>$(i).href=href);
+  ['bookWa','heroWa','fab','dockWa','finalWa','sheetWa'].forEach(i=>$(i).href=href);
   document.querySelectorAll('.rate').forEach(el=>{const on=el.dataset.k===selR.key;el.classList.toggle('pick',on);el.classList.toggle('beam',on)});
   try{localStorage.setItem('sspg-book',JSON.stringify({r:selR.key,w:selW}))}catch(e){}};
 $('book').addEventListener('change',e=>{if(e.target.name==='room')selR=ROOMS.find(r=>r.key===e.target.value);if(e.target.name==='when')selW=e.target.value;upd()});
@@ -789,7 +816,7 @@ if(M&&!RM.matches){
   const ease=[.16,1,.3,1];
   animate('.announce',{opacity:[0,1],y:[-12,0],scale:[.96,1]},{duration:.6,ease});
   animate(h1.querySelectorAll('.w'),{opacity:[0,1],y:[24,0],filter:['blur(8px)','blur(0px)']},{delay:stagger(.05,{startDelay:.1}),duration:.7,ease});
-  animate('.hero .lead, .hero .facts',{opacity:[0,1],y:[16,0]},{delay:stagger(.1,{startDelay:.45}),duration:.7,ease});
+  animate('.hero .lead, .hero .prices, .hero .incl, .hero .hcta, .hero .avail',{opacity:[0,1],y:[16,0]},{delay:stagger(.1,{startDelay:.45}),duration:.7,ease});
   animate('.hero .facts li',{opacity:[0,1],scale:[.85,1]},{delay:stagger(.06,{startDelay:.6}),type:'spring',stiffness:300,damping:20});
   animate('.book',{opacity:[0,1],y:[30,0]},{delay:.5,type:'spring',stiffness:110,damping:18});
   animate('.shot',{opacity:[0,1],scale:[.92,1],clipPath:['inset(20% 0 0 0 round 22px)','inset(0% 0 0 0 round 22px)']},{delay:stagger(.12,{startDelay:.15}),duration:.9,ease});
@@ -837,7 +864,7 @@ if('IntersectionObserver' in window&&!RM.matches){const mo=new IntersectionObser
 if(M&&!RM.matches){
   const {animate,inView,scroll}=M,ease=[.16,1,.3,1];
   /* announcement pill: rotating lines */
-  const LINES=['Monthly stays in Wakad','2 min from Phoenix Mall','Electricity included','CCTV and 24×7 watchman'];let ri=0;const rot=$('rot');
+  const LINES=['Beds available now','Monthly stays in Wakad','2 min from Phoenix Mall','Electricity included','CCTV and 24×7 watchman'];let ri=0;const rot=$('rot');
   setInterval(()=>{if(document.hidden)return;const old=rot.firstElementChild;ri=(ri+1)%LINES.length;
     animate(old,{opacity:[1,0],y:[0,-12],filter:['blur(0px)','blur(4px)']},{duration:.3,ease}).then(()=>{old.textContent=LINES[ri];animate(old,{opacity:[0,1],y:[12,0],filter:['blur(4px)','blur(0px)']},{duration:.4,ease})})},2800);
   /* steps: line fills as you scroll through them */
@@ -857,6 +884,11 @@ if(M&&!RM.matches){
   /* phone photo strip: nudge once so people know they can swipe */
   inView(strip,()=>{if(reelOn)return;setTimeout(()=>{strip.scrollBy({left:70,behavior:'smooth'});setTimeout(()=>strip.scrollBy({left:-70,behavior:'smooth'}),550)},500)},{amount:.6});
 }
+/* phone: bottom bar waits until the hero buttons scroll away */
+if('IntersectionObserver' in window){const hc=document.querySelector('.hcta');new IntersectionObserver(([e])=>document.body.classList.toggle('hcta-on',e.isIntersecting)).observe(hc)}
+/* count call and WhatsApp taps (sent to Google Ads/Analytics once a tag is added) */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href*="wa.me/"]');if(!a)return;const kind=a.href.startsWith('tel:')?'call':'whatsapp';
+  (window.dataLayer=window.dataLayer||[]).push({event:'contact_click',contact:kind,place:a.id||a.className});if(typeof window.gtag==='function')gtag('event','contact_click',{contact:kind})},{capture:true});
 /* nav gets a stronger shadow once you scroll */
 const navEl=document.querySelector('nav');addEventListener('scroll',()=>navEl.classList.toggle('scrolled',scrollY>20),{passive:true});
 }
